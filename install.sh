@@ -3,7 +3,7 @@ set -euo pipefail
 
 readonly repo='michalwidera/retractordb'
 readonly api="https://api.github.com/repos/$repo/releases"
-readonly names=(xretractor xqry xtrdb)
+readonly engine_names=(xretractor xqry xtrdb)
 scope=''
 prefix=''
 version=''
@@ -96,7 +96,7 @@ if [[ $command != list ]]; then
       [[ ! -e $prefix || -d $prefix ]] || die "Prefix exists and is not a directory: $prefix"
       conflict=''
       if ! has_state "$prefix"; then
-        for name in "${names[@]}"; do
+        for name in "${engine_names[@]}"; do
           if [[ -e $prefix/bin/$name || -L $prefix/bin/$name ]]; then conflict="$prefix/bin/$name"; break; fi
         done
       fi
@@ -149,6 +149,11 @@ read_state() {
   has_state "$prefix" || die "No managed installation in $prefix"
   installed_version=$(cat "$state_file")
   [[ $installed_version =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Invalid installer state in $state_file"
+  installed_names=("${engine_names[@]}")
+  local rql2svg="$versions_dir/$installed_version/bin/rql2svg"
+  if [[ -f $rql2svg || $(readlink "$prefix/bin/rql2svg") == "$rql2svg" ]]; then
+    installed_names+=(rql2svg)
+  fi
 }
 
 own_service() {
@@ -255,7 +260,7 @@ case "$command" in
     say "Installed $installed_version in $prefix"
     if own_service; then say 'Managed systemd service is installed'; fi
     if [[ -f $config_file ]]; then say "Configuration: $config_file"; fi
-    for name in "${names[@]}"; do
+    for name in "${installed_names[@]}"; do
       printf '%s -> %s\n' "$prefix/bin/$name" "$(readlink "$prefix/bin/$name" || true)"
     done
     exit 0 ;;
@@ -263,7 +268,7 @@ case "$command" in
     read_state
     [[ ! -L $versions_dir && -d $versions_dir ]] || die "Changed versions directory: $versions_dir"
     [[ ! -L $versions_dir/$installed_version && -d $versions_dir/$installed_version ]] || die 'Changed installed version directory'
-    for name in "${names[@]}"; do
+    for name in "${installed_names[@]}"; do
       link="$prefix/bin/$name"
       expected="$versions_dir/$installed_version/bin/$name"
       [[ -L $link && $(readlink "$link") == "$expected" ]] || die "Refusing to remove changed link: $link"
@@ -274,7 +279,7 @@ case "$command" in
       rm -- "$unit_file"
       systemctl daemon-reload
     fi
-    for name in "${names[@]}"; do rm -- "$prefix/bin/$name"; done
+    for name in "${installed_names[@]}"; do rm -- "$prefix/bin/$name"; done
     rm -- "$state_file"
     rm -r -- "$versions_dir/$installed_version"
     say "Removed $installed_version from $prefix"
@@ -284,17 +289,19 @@ esac
 tmp=$(mktemp -d)
 cleanup() {
   if [[ ${committed:-0} == 0 && -n ${transaction_target:-} ]]; then
-    for name in "${names[@]}"; do
+    for name in "${package_names[@]}"; do
       link="$prefix/bin/$name"
       if [[ -L $link && $(readlink "$link") == "$transaction_target/bin/$name" ]]; then
-        if [[ -n ${installed_version:-} ]]; then
-          ln -s "$versions_dir/$installed_version/bin/$name" "$link_staging/$name.rollback"
-          mv -Tf -- "$link_staging/$name.rollback" "$link"
+        if [[ -n ${link_staging:-} && -L $link_staging/$name.previous ]]; then
+          mv -Tf -- "$link_staging/$name.previous" "$link"
         else
           rm -- "$link"
         fi
       fi
     done
+    if [[ -n ${link_staging:-} && -L $link_staging/rql2svg.removed ]]; then
+      mv -Tf -- "$link_staging/rql2svg.removed" "$prefix/bin/rql2svg"
+    fi
     rm -r -- "$transaction_target" 2>/dev/null || true
   fi
   if [[ -n ${link_staging:-} ]]; then rm -r -- "$link_staging" 2>/dev/null || true; fi
@@ -393,42 +400,52 @@ say "Downloading $selected_version for $arch"
 curl -fL --retry 3 --progress-bar "$download_url" -o "$tmp/archive.tar.gz"
 printf '%s  %s\n' "$digest" "$tmp/archive.tar.gz" | sha256sum -c - >/dev/null || die 'SHA-256 mismatch'
 
-mkdir -p "$tmp/bin"
-python3 - "$tmp/archive.tar.gz" "$tmp/bin" "$machine" "$tmp/LICENSE" "$tmp/retractor.toml" <<'PY'
-import os, struct, sys, tarfile
+python3 - "$tmp/archive.tar.gz" "$tmp" "$machine" <<'PY'
+from pathlib import Path
+import shutil, struct, sys, tarfile
+
 required = {'bin/xretractor', 'bin/xqry', 'bin/xtrdb'}
-license_name = 'share/doc/retractordb/LICENSE'
-config_name = 'share/retractordb/retractor.toml'
+rql2svg_dir = 'share/doc/retractordb/rql2svg'
+rql2svg_files = {'bin/rql2svg', f'{rql2svg_dir}/README.md'}
+combined_notices = {'share/doc/retractordb/THIRD-PARTY-NOTICES.md'}
+legacy_notices = {f'{rql2svg_dir}/THIRD-PARTY-NOTICES.md'}
+files = required | {'share/doc/retractordb/LICENSE', 'share/retractordb/retractor.toml'}
+dirs = {'bin', 'share', 'share/doc', 'share/doc/retractordb', 'share/retractordb'}
 with tarfile.open(sys.argv[1], 'r:gz') as archive:
     members = archive.getmembers()
     found = {member.name for member in members if member.isfile()}
-    if found != required | {license_name, config_name} or any(not (member.isfile() or member.isdir()) for member in members):
+    if found in (files | rql2svg_files | combined_notices, files | rql2svg_files | legacy_notices):
+        required = required | {'bin/rql2svg'}
+        dirs = dirs | {rql2svg_dir}
+    elif found not in (files, files | combined_notices):
+        sys.exit('Unexpected portable archive contents')
+    if any(not (member.isfile() or member.isdir()) for member in members):
         sys.exit('Unexpected portable archive contents')
     for member in members:
-        if member.isdir() and member.name.rstrip('/') not in {'bin', 'share', 'share/doc', 'share/doc/retractordb', 'share/retractordb'}:
+        if member.isdir() and member.name.rstrip('/') not in dirs:
             sys.exit('Unexpected directory in portable archive')
-    for name in sorted(required):
+    for name in sorted(found):
+        destination = Path(sys.argv[2]) / name
+        destination.parent.mkdir(parents=True, exist_ok=True)
         with archive.extractfile(name) as source:
-            content = source.read()
-        if content[:4] != b'\x7fELF' or struct.unpack_from('<H', content, 18)[0] != int(sys.argv[3]):
-            sys.exit(f'{name} has the wrong ELF architecture')
-        destination = os.path.join(sys.argv[2], os.path.basename(name))
-        with open(destination, 'wb') as output:
-            output.write(content)
-        os.chmod(destination, 0o755)
-    with archive.extractfile(license_name) as source:
-        with open(sys.argv[4], 'wb') as output:
-            output.write(source.read())
-    with archive.extractfile(config_name) as source:
-        with open(sys.argv[5], 'wb') as output:
-            output.write(source.read())
+            if name in required:
+                header = source.read(20)
+                if len(header) < 20 or header[:4] != b'\x7fELF' or struct.unpack_from('<H', header, 18)[0] != int(sys.argv[3]):
+                    sys.exit(f'{name} has the wrong ELF architecture')
+                source.seek(0)
+            with destination.open('wb') as output:
+                shutil.copyfileobj(source, output)
+        if name in required:
+            destination.chmod(0o755)
 PY
 
+package_names=("${engine_names[@]}")
+if [[ -x $tmp/bin/rql2svg ]]; then package_names+=(rql2svg); fi
 "$tmp/bin/xretractor" --build-info >/dev/null 2>"$tmp/abi-error" || {
   cat "$tmp/abi-error" >&2
   die 'This release cannot run on this Linux system (libc or libstdc++ may be too old)'
 }
-for name in xqry xtrdb; do
+for name in "${package_names[@]:1}"; do
   "$tmp/bin/$name" -h >/dev/null 2>"$tmp/abi-error" || {
     cat "$tmp/abi-error" >&2
     die "$name cannot run on this Linux system"
@@ -437,7 +454,7 @@ done
 
 target="$versions_dir/$selected_version"
 [[ ! -e $target && ! -L $target ]] || die "Version directory already exists: $target"
-for name in "${names[@]}"; do
+for name in "${package_names[@]}"; do
   link="$prefix/bin/$name"
   if [[ -e $link || -L $link ]]; then
     expected="$versions_dir/${installed_version:-}/bin/$name"
@@ -450,18 +467,21 @@ done
 mkdir -p "$versions_dir" "$prefix/bin"
 mkdir "$target"
 transaction_target="$target"
-mv -- "$tmp/bin" "$target/bin"
-mkdir -p "$target/share/doc/retractordb"
-mv -- "$tmp/LICENSE" "$target/share/doc/retractordb/LICENSE"
-mkdir -p "$target/share/retractordb"
-mv -- "$tmp/retractor.toml" "$target/share/retractordb/retractor.toml"
+mv -- "$tmp/bin" "$tmp/share" "$target/"
 link_staging=$(mktemp -d "$prefix/bin/.rdb-links.XXXXXX")
-for name in "${names[@]}"; do
+for name in "${package_names[@]}"; do
   ln -s "$target/bin/$name" "$link_staging/$name"
+  if [[ -L $prefix/bin/$name ]]; then
+    ln -s "$(readlink "$prefix/bin/$name")" "$link_staging/$name.previous"
+  fi
 done
-for name in "${names[@]}"; do
+for name in "${package_names[@]}"; do
   mv -Tf -- "$link_staging/$name" "$prefix/bin/$name"
 done
+if [[ ! -x $target/bin/rql2svg && -n ${installed_version:-} &&
+      $(readlink "$prefix/bin/rql2svg") == "$versions_dir/$installed_version/bin/rql2svg" ]]; then
+  mv -T -- "$prefix/bin/rql2svg" "$link_staging/rql2svg.removed"
+fi
 printf '%s\n' "$selected_version" > "$tmp/installer-state"
 mv -f -- "$tmp/installer-state" "$state_file"
 committed=1
