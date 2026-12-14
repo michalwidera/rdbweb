@@ -276,6 +276,19 @@ main.home .hero .lede{max-width:62ch;font-size:19.5px;color:var(--ink-soft);marg
 .sw-prog{background:var(--prog-bg);border-color:var(--prog-line)}
 .sw-field{background:var(--code-bg);border-color:var(--rule-strong)}
 
+/* Stream algebra diagrams (rql2svg): paper/ink mapped to theme tokens, accents preserved */
+.alg{padding:28px 30px 0;overflow-x:auto}
+.algv{display:block;height:auto;margin:0 auto}
+.algv text{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.algv [fill="#FFFFFF"]{fill:var(--code-bg)}
+.algv [fill="#101114"]{fill:var(--ink)}
+.algv [stroke="#101114"]{stroke:var(--ink)}
+.sw-alg-src,.sw-alg-op,.sw-alg-str{display:inline-block;width:14px;height:14px;border-radius:50%;border:3px solid}
+.sw-alg-src{background:#17A05C;border-color:var(--ink)}
+.sw-alg-op{background:var(--code-bg);border-color:#6699FF}
+.sw-alg-str{background:var(--code-bg);border-color:var(--ink)}
+.sw-alg-sink{display:inline-block;width:0;height:0;border-top:6px solid transparent;border-bottom:6px solid transparent;border-left:10px solid #D33A2C}
+
 /* tuple grid: one column per record n; a core1 tuple spans two slots */
 .tg-scroll{padding:28px 30px 20px;overflow-x:auto}
 .tg{display:grid;grid-template-columns:150px repeat(9,minmax(52px,1fr));gap:4px;min-width:640px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13.5px}
@@ -366,6 +379,7 @@ main.home .tl-list p{margin:0;padding-bottom:38px;font-size:17px;color:var(--ink
   .pill{padding:0 10px;font-size:12.5px}
   .tg{grid-template-columns:96px repeat(9,minmax(48px,1fr))}
   .tg-scroll{padding:22px 20px 16px}
+  .alg{padding:22px 20px 0}
   .code-note{margin:0 20px 22px}
   .tl-list::before{left:95px}
   main.home .tl-list li{grid-template-columns:80px 32px minmax(0,1fr)}

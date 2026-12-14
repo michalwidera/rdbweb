@@ -29,8 +29,11 @@ en:
   home_example: "Example"
   home_tab_query: "query.rql"
   home_tab_plan: "Plan DAG"
+  home_tab_algebra: "Algebra"
   home_tab_tuples: "Tuples"
   home_tab_output: "Output qrs_out"
+  home_algebra_caption: "stream algebra notation"
+  home_qrs_algebra_caption: "stream algebra · compact view"
   home_simple_note: >-
     Each column is one record n of str1 (&Delta; = 1/10). A core1 tuple lasts
     two slots, so it pairs with two consecutive core0 tuples. At n = 8 the
@@ -47,6 +50,12 @@ en:
   home_legend_query: "query (SELECT … STREAM)"
   home_legend_prog: "operator program of the query"
   home_legend_field: "field program"
+  home_alg_source: "source / branch"
+  home_alg_op: "stream operator"
+  home_alg_stream: "named stream"
+  home_alg_sink: "sink"
+  home_alg_marks: "&Delta; interval · /n fields · O origin · W tail"
+  home_alg_marks_compact: "&Delta; interval · /n fields"
   home_qrs_caption: "Pan–Tompkins QRS detector · MIT-BIH record 205"
   home_qrs_output_caption: "it_ecg_qrs · MIT-BIH 205 · 1404 records · &Delta; = 1/360 s"
   home_qrs_cm: ["# 1. bandpass 5–15 Hz - 25-tap FIR convolution", "# 2. derivative - 5-tap FIR", "# 3. squaring", "# 4. moving-window integration - 30 samples", "# 5. adaptive threshold - 180-sample moving average (0.5 s)", "# output: centred ECG, envelope ×5, detection ×5"]
@@ -88,8 +97,11 @@ pl:
   home_example: "Przykład"
   home_tab_query: "query.rql"
   home_tab_plan: "Plan DAG"
+  home_tab_algebra: "Algebra"
   home_tab_tuples: "Krotki"
   home_tab_output: "Wynik qrs_out"
+  home_algebra_caption: "notacja algebry strumieni"
+  home_qrs_algebra_caption: "algebra strumieni · widok skrócony"
   home_simple_note: >-
     Każda kolumna to jeden rekord n strumienia str1 (&Delta; = 1/10). Krotka
     core1 trwa dwa sloty, więc łączy się z dwiema kolejnymi krotkami core0.
@@ -106,6 +118,12 @@ pl:
   home_legend_query: "zapytanie (SELECT … STREAM)"
   home_legend_prog: "program operatorów zapytania"
   home_legend_field: "program pola"
+  home_alg_source: "źródło / rozgałęzienie"
+  home_alg_op: "operator strumieniowy"
+  home_alg_stream: "strumień nazwany"
+  home_alg_sink: "ujście"
+  home_alg_marks: "&Delta; interwał · /n pól · O początek · W ogon"
+  home_alg_marks_compact: "&Delta; interwał · /n pól"
   home_qrs_caption: "Detektor QRS Pan–Tompkinsa · rekord MIT-BIH 205"
   home_qrs_output_caption: "it_ecg_qrs · MIT-BIH 205 · 1404 rekordy · &Delta; = 1/360 s"
   home_qrs_cm: ["# 1. filtr pasmowoprzepustowy 5–15 Hz - splot FIR, 25 odczepów", "# 2. różniczkowanie - FIR, 5 odczepów", "# 3. kwadrat", "# 4. całkowanie w oknie ruchomym - 30 próbek", "# 5. próg adaptacyjny - średnia ruchoma 180 próbek (0,5 s)", "# wyjście: EKG wycentrowane, obwiednia ×5, detekcja ×5"]
