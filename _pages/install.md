@@ -12,13 +12,15 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
   <section class="hero">
     <div class="hero-in">
       <span class="sec-eyebrow">Linux CLI &nbsp;·&nbsp; x86-64 and ARM64</span>
-      <h1>One command.<br>Three binaries, <em>verified</em>.</h1>
+      <h1>One command.<br>Four <em>verified</em> binaries.</h1>
       <p class="lede">
         The installer downloads a published portable CLI archive from GitHub
         Releases, detects x86-64 or ARM64 (<code>aarch64</code>), checks the
         archive&rsquo;s SHA-256 digest, ELF architecture and runtime
-        compatibility, then installs <code>xretractor</code>, <code>xqry</code>
-        and <code>xtrdb</code>. A systemd service is available on request.
+        compatibility, then installs <code>xretractor</code>, <code>xqry</code>,
+        <code>xtrdb</code>, and <a href="https://documentation.retractordb.com/appendices/command-line-options/rql2svg.html"><code>rql2svg</code></a>.
+        Starting with version 0.1.15, you can use <code>rql2svg</code> to save a query plan as SVG.
+        The installer can also start a systemd service.
       </p>
 
       <div class="example" data-tabs-root>
@@ -35,6 +37,7 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
               <div class="gap"></div>
               <div><span class="cm"># commands are linked from ~/.local/bin; add it to PATH if asked</span></div>
               <div>xretractor --build-info</div>
+              <div>rql2svg --version</div>
             </div>
           </div>
           <div class="code-panel" role="tabpanel" data-tab="system" data-caption="/usr/local" hidden>
@@ -56,8 +59,8 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
         <a class="btn btn-ghost" href="#review">Review the script first</a>
       </div>
       <span class="hero-note">
-        Requires a published <code>*-portable.tar.gz</code> archive for your CPU &nbsp;·&nbsp;
-        run <code>list</code> to check; until those archives are added, the list is empty
+        Release <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.15">0.1.15</a>
+        includes portable archives for both architectures. Run <code>list</code> to see which versions are available for your CPU.
       </span>
     </div>
   </section>
@@ -162,9 +165,10 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
       </div>
       <div>
         <p>
-          Use the <code>.deb</code> from
-          <a href="https://github.com/michalwidera/retractordb/releases">GitHub Releases</a>
-          through <code>apt</code>. It installs into <code>/usr/bin</code> and
+          On x86-64 (<code>amd64</code>), download the <code>.deb</code> package from
+          <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.15">release 0.1.15</a>
+          and install it with <code>apt</code>. On ARM64, use the portable installer with <code>--system --service</code>.
+          The <code>.deb</code> package installs the programs in <code>/usr/bin</code> and
           enables the service for the next boot. Manage upgrades and removal
           with <code>apt</code> as well; the portable installer does not manage
           Debian packages.
