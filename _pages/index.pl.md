@@ -125,14 +125,15 @@ og_image_height: 310
         <span class="sec-eyebrow">RQL w praktyce</span>
         <h2>Jeden przykład, ta sama algebra wszędzie</h2>
         <p class="body">
-          Przykład z artykułu to dłuższy łańcuch tych samych operatorów:
-          detektor zespołów QRS Pan&ndash;Tompkinsa na danych EKG MIT-BIH, od
-          początku do końca w tej algebrze. Zamień współczynniki, a ten sam
+          W przykładzie z artykułu te same operatory wyznaczają cechy EKG
+          z zapisu 205 bazy MIT-BIH. W potoku inspirowanym metodą Pana
+          i Tompkinsa filtr dolnoprzepustowy wygładza sygnał, a filtr
+          różniczkujący usuwa składową stałą. Zamień współczynniki, a ten sam
           łańcuch policzy obwiednię drgań albo cechę sygnału z magistrali. Bez
           funkcji użytkownika, bez proceduralnych furtek.
         </p>
         <ol class="steps">
-          <li><span>01</span>Filtr pasmowy 5–15 Hz</li>
+          <li><span>01</span>Filtr dolnoprzepustowy FIR</li>
           <li><span>02</span>Pochodna</li>
           <li><span>03</span>Kwadrat</li>
           <li><span>04</span>Całkowanie w oknie ruchomym</li>

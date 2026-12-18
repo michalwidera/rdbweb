@@ -124,14 +124,15 @@ og_image_height: 310
         <span class="sec-eyebrow">RQL in practice</span>
         <h2>One worked example, the same algebra everywhere</h2>
         <p class="body">
-          The paper&rsquo;s worked example is a longer chain of the same
-          operators: the Pan&ndash;Tompkins QRS detector over MIT-BIH ECG
-          data, end-to-end in the algebra. Swap the coefficients and the same
+          The paper uses these operators to extract ECG features from MIT-BIH
+          record 205 in a pipeline inspired by Pan and Tompkins. A low-pass
+          filter smooths the signal and a differentiator removes the DC
+          component. Swap the coefficients and the same
           chain computes a vibration envelope or a bus-signal feature. No
           user-defined functions, no procedural escape hatches.
         </p>
         <ol class="steps">
-          <li><span>01</span>Bandpass 5–15 Hz</li>
+          <li><span>01</span>Low-pass FIR filter</li>
           <li><span>02</span>Derivative</li>
           <li><span>03</span>Squaring</li>
           <li><span>04</span>Moving-window integration</li>

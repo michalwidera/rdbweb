@@ -56,9 +56,9 @@ en:
   home_alg_sink: "sink"
   home_alg_marks: "&Delta; interval · /n fields · O origin · W tail"
   home_alg_marks_compact: "&Delta; interval · /n fields"
-  home_qrs_caption: "Pan–Tompkins QRS detector · MIT-BIH record 205"
+  home_qrs_caption: "ECG feature pipeline · MIT-BIH record 205"
   home_qrs_output_caption: "it_ecg_qrs · MIT-BIH 205 · 1404 records · &Delta; = 1/360 s"
-  home_qrs_cm: ["# 1. bandpass 5–15 Hz - 25-tap FIR convolution", "# 2. derivative - 5-tap FIR", "# 3. squaring", "# 4. moving-window integration - 30 samples", "# 5. adaptive threshold - 180-sample moving average (0.5 s)", "# output: centred ECG, envelope ×5, detection ×5"]
+  home_qrs_cm: ["# 1. 25-tap low-pass FIR filter", "# 2. derivative - 5-tap FIR", "# 3. squaring", "# 4. moving-window integration - 30 samples", "# 5. adaptive threshold - 180-sample moving average (0.5 s)", "# output: centred ECG, envelope ×5, detection ×5"]
   home_qrs_top: "qrs_out[0] = MLII − 900"
   home_qrs_bottom: "qrs_out[1] = mwi × 5   (qrs_out[2] is identical in this window)"
   home_qrs_x: "t [s] from the first qrs_out record"
@@ -124,9 +124,9 @@ pl:
   home_alg_sink: "ujście"
   home_alg_marks: "&Delta; interwał · /n pól · O początek · W ogon"
   home_alg_marks_compact: "&Delta; interwał · /n pól"
-  home_qrs_caption: "Detektor QRS Pan–Tompkinsa · rekord MIT-BIH 205"
+  home_qrs_caption: "Potok cech EKG · zapis MIT-BIH 205"
   home_qrs_output_caption: "it_ecg_qrs · MIT-BIH 205 · 1404 rekordy · &Delta; = 1/360 s"
-  home_qrs_cm: ["# 1. filtr pasmowoprzepustowy 5–15 Hz - splot FIR, 25 odczepów", "# 2. różniczkowanie - FIR, 5 odczepów", "# 3. kwadrat", "# 4. całkowanie w oknie ruchomym - 30 próbek", "# 5. próg adaptacyjny - średnia ruchoma 180 próbek (0,5 s)", "# wyjście: EKG wycentrowane, obwiednia ×5, detekcja ×5"]
+  home_qrs_cm: ["# 1. filtr dolnoprzepustowy FIR o 25 współczynnikach", "# 2. różniczkowanie - FIR, 5 odczepów", "# 3. kwadrat", "# 4. całkowanie w oknie ruchomym - 30 próbek", "# 5. próg adaptacyjny - średnia ruchoma 180 próbek (0,5 s)", "# wyjście: EKG wycentrowane, obwiednia ×5, detekcja ×5"]
   home_qrs_top: "qrs_out[0] = MLII − 900"
   home_qrs_bottom: "qrs_out[1] = mwi × 5   (qrs_out[2] identyczne w tym oknie)"
   home_qrs_x: "t [s] od pierwszego rekordu qrs_out"
