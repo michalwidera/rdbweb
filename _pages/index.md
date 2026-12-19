@@ -119,6 +119,11 @@ og_image_height: 310
           <p>Inspects and edits binary artifacts: schema, null/gap metadata, deterministic test data.</p>
         </div>
       </div>
+      <p class="note">
+        The installer also adds <code>rql2svg</code> (since 0.1.15), which saves a
+        query plan as an SVG diagram &mdash; the <a href="/install/">install page</a>
+        covers all four programs.
+      </p>
 
       <div class="sub-block" id="rql">
         <span class="sec-eyebrow">RQL in practice</span>

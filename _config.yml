@@ -7,9 +7,9 @@
 title: RetractorDB
 email: michal@widera.com.pl
 description: >-
-  RetractorDB is an open-source stream database engine whose resampling
-  operators are proved exact - grounded in rational Beatty sequences and
-  Fraenkel's partition theorem.
+  RetractorDB is an open-source Deterministic Edge Signal Processing Engine
+  whose resampling operators are proved exact - grounded in rational Beatty
+  sequences and Fraenkel's partition theorem.
 twitter_username: widera_michal
 github_username: michalwidera
 logo: "/assets/favicon-180.png"

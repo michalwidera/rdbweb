@@ -96,8 +96,8 @@ excerpt: "Combine two sequences with two different intervals and watch the inter
           <span class="code-caption">test/IntegrationTest/operations</span>
         </div>
         <div class="code">
-          <div><span class="kw">DECLARE</span> a <span class="kw">UINT</span> <span class="kw">STREAM</span> core0, 1/16 <span class="kw">FILE</span> 'datafile1.txt'</div>
-          <div><span class="kw">DECLARE</span> a <span class="kw">UINT</span> <span class="kw">STREAM</span> core1, 1/8 <span class="kw">FILE</span> 'datafile2.txt' <span class="kw">ONESHOT</span></div>
+          <div><span class="kw">DECLARE</span> a <span class="kw">UINT</span> <span class="kw">STREAM</span> core0, 1/16 <span class="kw">TEXTFILE</span> 'datafile1.txt'</div>
+          <div><span class="kw">DECLARE</span> a <span class="kw">UINT</span> <span class="kw">STREAM</span> core1, 1/8 <span class="kw">TEXTFILE</span> 'datafile2.txt' <span class="kw">ONESHOT</span></div>
           <div class="gap"></div>
           <div><span class="kw">SELECT</span> str3[0] <span class="kw">STREAM</span> str3 <span class="kw">FROM</span> core0#core1</div>
         </div>
@@ -113,19 +113,28 @@ excerpt: "Combine two sequences with two different intervals and watch the inter
 
 <script>
 (function(){
+  // Exact arithmetic, as in the engine (src/include/SOperations.hpp): every interval
+  // is a reduced fraction of BigInts, so no floating-point rounding can pick a wrong element.
+  function gcd(a, b){ while (b) { var t = a % b; a = b; b = t; } return a; }
+  function reduce(n, d){ var g = gcd(n, d); return {n: n / g, d: d / g}; }
+  function parseDecimal(s){
+    var m = /^(\d*)(?:\.(\d*))?$/.exec(s);
+    if (!m || (m[1] + (m[2] || '')) === '') return null;
+    var frac = m[2] || '';
+    return {n: BigInt((m[1] || '0') + frac), d: BigInt('1' + '0'.repeat(frac.length))};
+  }
   function parseRational(str){
     str = str.trim();
-    if (str.includes('/')) {
-      var parts = str.split('/');
-      if (parts.length !== 2) throw new Error('Invalid interval: ' + str);
-      var num = parseFloat(parts[0]), den = parseFloat(parts[1]);
-      if (isNaN(num) || isNaN(den) || den === 0) throw new Error('Invalid interval: ' + str);
-      return num / den;
-    }
-    var n = parseFloat(str);
-    if (isNaN(n)) throw new Error('Invalid interval: ' + str);
-    return n;
+    var parts = str.split('/');
+    if (parts.length > 2) throw new Error('Invalid interval: ' + str);
+    var num = parseDecimal(parts[0].trim());
+    var den = parts.length === 2 ? parseDecimal(parts[1].trim()) : {n: 1n, d: 1n};
+    if (!num || !den || den.n === 0n) throw new Error('Invalid interval: ' + str);
+    var r = reduce(num.n * den.d, num.d * den.n);
+    if (r.n === 0n) throw new Error('Interval must be positive: ' + str);
+    return r;
   }
+  function fmt(r){ return r.d === 1n ? String(r.n) : r.n + '/' + r.d; }
   function parseSequence(str, label){
     var items = str.split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s !== ''; });
     if (items.length === 0) throw new Error(label + ' sequence cannot be empty');
@@ -140,28 +149,27 @@ excerpt: "Combine two sequences with two different intervals and watch the inter
       var B = parseSequence(document.getElementById('il-seq-b').value, 'Second');
       var r1 = parseRational(document.getElementById('il-rate-a').value);
       var r2 = parseRational(document.getElementById('il-rate-b').value);
-      var r3 = (r1 * r2) / (r1 + r2);
-      // selection weight (share of B in the merge), distinct from the
-      // combined output interval r3 - see the implementation docs
-      var delta = r2 / (r1 + r2);
+      // Delta_c = Delta1*Delta2 / (Delta1+Delta2). z = Delta2 / (Delta1+Delta2) is the selection
+      // weight (share of B in the merge); floor(i*z) counts A elements before output i - the Hash
+      // map in SOperations.hpp.
+      var right = r2.n * r1.d, total = r1.n * r2.d + right;
+      var rc = reduce(r1.n * r2.n, total);
+      function leftCount(i){ return Number(BigInt(i) * right / total); }
 
       var combined = [];
-      var i = 0;
-      while (true) {
-        var seq1 = Math.floor((i + 1) * delta);
-        var seq = Math.floor(i * delta);
-        if (seq === seq1) {
-          if (i - seq1 >= B.length) break;
-          combined.push(B[i - seq1]);
+      for (var i = 0; ; i++) {
+        var lc = leftCount(i);
+        if (lc === leftCount(i + 1)) {
+          if (i - lc >= B.length) break;
+          combined.push(B[i - lc]);
         } else {
-          if (seq >= A.length) break;
-          combined.push(A[seq]);
+          if (lc >= A.length) break;
+          combined.push(A[lc]);
         }
-        i++;
       }
 
       document.getElementById('il-summary').innerHTML =
-        '<p>&Delta;1 = ' + r1 + ' &middot; &Delta;2 = ' + r2 + ' &middot; &Delta;c = ' + r3 + '</p>';
+        '<p>&Delta;1 = ' + fmt(r1) + ' &middot; &Delta;2 = ' + fmt(r2) + ' &middot; &Delta;c = ' + fmt(rc) + '</p>';
       document.getElementById('il-table').innerHTML =
         '<table><tr><th>Index</th><th>Combined</th></tr>' +
         combined.map(function(item, idx){ return '<tr><td>' + idx + '</td><td><strong>' + item + '</strong></td></tr>'; }).join('') +

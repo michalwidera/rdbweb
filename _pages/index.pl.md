@@ -120,6 +120,11 @@ og_image_height: 310
           <p>Inspekcja i edycja artefaktów binarnych: schemat, metadane null/luk, deterministyczne dane testowe.</p>
         </div>
       </div>
+      <p class="note">
+        Instalator dodaje też <code>rql2svg</code> (od wersji 0.1.15), który zapisuje
+        plan zapytania jako diagram SVG &mdash; <a href="/pl/install/">strona instalacji</a>
+        opisuje wszystkie cztery programy.
+      </p>
 
       <div class="sub-block" id="rql">
         <span class="sec-eyebrow">RQL w praktyce</span>
