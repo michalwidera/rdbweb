@@ -18,11 +18,11 @@ og_image_height: 310
       <span class="sec-eyebrow">Otwartoźródłowy Deterministyczny Brzegowy Silnik Przetwarzania Sygnałów</span>
       <h1>Regularne strumienie.<br>Determinizm u <em>podstawy</em>.</h1>
       <p class="lede">
-        RetractorDB scala i resampluje regularne szeregi czasowe bez błędu
-        przybliżenia. Jego kluczowe operatory są dowiedzione jako poprawne w
-        arytmetyce liczb wymiernych - oparte na ciągach Beatty&rsquo;ego i
-        twierdzeniu o podziale Fraenkla. Odtwórz nagranie, a za każdym razem
-        otrzymasz te same dane.
+        RetractorDB łączy strumienie próbkowane z różną częstotliwością (IMU
+        400&nbsp;Hz i GPS 1&nbsp;Hz, dźwięk 44,1 i 48&nbsp;kHz) na jednej osi
+        czasu, bez zaokrągleń i bez dryfu. Odstępy między próbkami są
+        dokładnymi ułamkami, a kluczowe operatory mają dowód poprawności, więc
+        odtworzenie nagrania za każdym razem daje te same bity.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2607.07730">Przeczytaj artykuł</a>
@@ -30,8 +30,6 @@ og_image_height: 310
         <a class="btn btn-ghost" href="https://github.com/michalwidera/retractordb">{% include icons/github.svg %}Zobacz na GitHub</a>
       </div>
       <span class="hero-note">arXiv:2607.07730 &nbsp;·&nbsp; licencja MIT</span>
-
-      {% include home/examples.html lang=page.lang %}
     </div>
   </section>
 
@@ -69,14 +67,27 @@ og_image_height: 310
         </div>
       </div>
       <p class="note">
-        Formalny dowód znajduje się w <a href="https://arxiv.org/abs/2607.07730">artykule</a>.
+        Formalny dowód, oparty na wymiernych ciągach Beatty&rsquo;ego
+        i twierdzeniu o podziale Fraenkla, znajduje się w <a href="https://arxiv.org/abs/2607.07730">artykule</a>.
         Sprawdź reguły sam, używając operatorów <a href="/pl/interlace/">interlace</a>
         i <a href="/pl/sum/">sum</a>.
       </p>
     </div>
   </section>
 
-  <section id="applications" class="alt">
+  <section id="example" class="alt">
+    <div class="home-in">
+      <span class="sec-eyebrow">Zobacz, jak działa</span>
+      <h2>Dwa zegary, jedno zapytanie, każda krotka na swoim miejscu</h2>
+      <p class="body">
+        Każdy przykład to test integracyjny z repozytorium: krotki, które
+        tworzy, zapytanie, przepływ w algebrze strumieni i skompilowany plan.
+      </p>
+      {% include home/examples.html lang=page.lang %}
+    </div>
+  </section>
+
+  <section id="applications">
     <div class="home-in">
       <span class="sec-eyebrow">Gdzie się sprawdza</span>
       <h2>Każda maszyna, która strumieniuje dane, każdy sygnał, który się liczy</h2>
@@ -96,7 +107,7 @@ og_image_height: 310
     </div>
   </section>
 
-  <section id="engine">
+  <section id="engine" class="alt">
     <div class="home-in">
       <span class="sec-eyebrow">Silnik</span>
       <h2>Trzy programy, jeden deterministyczny potok</h2>

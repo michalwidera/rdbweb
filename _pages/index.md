@@ -18,11 +18,11 @@ og_image_height: 310
       <span class="sec-eyebrow">Open-source Deterministic Edge Signal Processing Engine</span>
       <h1>Exact streams.<br>Deterministic <em>by theorem</em>.</h1>
       <p class="lede">
-        RetractorDB merges and resamples regular time series with zero
-        approximation error. Its core operators are proved correct over
-        rational arithmetic - grounded in Beatty sequences and
-        Fraenkel&rsquo;s partition theorem. Replay a recording, get the
-        same bits. Every time.
+        RetractorDB merges streams sampled at different rates (a 400&nbsp;Hz
+        IMU and a 1&nbsp;Hz GPS, 44.1 and 48&nbsp;kHz audio) onto one timeline,
+        with no rounding and no drift. Intervals are exact fractions and the
+        core operators are proved correct, so replaying a recording gives the
+        same bits every time.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2607.07730">Read the paper</a>
@@ -30,8 +30,6 @@ og_image_height: 310
         <a class="btn btn-ghost" href="https://github.com/michalwidera/retractordb">{% include icons/github.svg %}View on GitHub</a>
       </div>
       <span class="hero-note">arXiv:2607.07730 &nbsp;·&nbsp; MIT license</span>
-
-      {% include home/examples.html lang=page.lang %}
     </div>
   </section>
 
@@ -68,14 +66,27 @@ og_image_height: 310
         </div>
       </div>
       <p class="note">
-        The formal proof is in <a href="https://arxiv.org/abs/2607.07730">the paper</a>.
+        The formal proof, grounded in rational Beatty sequences and
+        Fraenkel&rsquo;s partition theorem, is in <a href="https://arxiv.org/abs/2607.07730">the paper</a>.
         Try the rules yourself with the <a href="/interlace/">interlace</a>
         and <a href="/sum/">sum</a> operators.
       </p>
     </div>
   </section>
 
-  <section id="applications" class="alt">
+  <section id="example" class="alt">
+    <div class="home-in">
+      <span class="sec-eyebrow">See it run</span>
+      <h2>Two clocks, one query, every tuple in its place</h2>
+      <p class="body">
+        Each example is an integration test from the repository: the tuples
+        it produces, the query, its stream-algebra flow and the compiled plan.
+      </p>
+      {% include home/examples.html lang=page.lang %}
+    </div>
+  </section>
+
+  <section id="applications">
     <div class="home-in">
       <span class="sec-eyebrow">Where it fits</span>
       <h2>Any machine that streams, any signal that matters</h2>
@@ -95,7 +106,7 @@ og_image_height: 310
     </div>
   </section>
 
-  <section id="engine">
+  <section id="engine" class="alt">
     <div class="home-in">
       <span class="sec-eyebrow">The engine</span>
       <h2>Three binaries, one deterministic pipeline</h2>

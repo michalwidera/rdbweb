@@ -11,19 +11,19 @@ Wygenerowane z artefaktow retractordb (nie edytowac recznie liczb):
 <div class="example" data-tabs-root>
   <div class="example-switch" role="group" aria-label="{{ t.home_example }}">
     <span>{{ t.home_example }}</span>
-    <button class="pill on" type="button" data-example="simple" aria-pressed="true">ninja simple</button>
-    <button class="pill" type="button" data-example="simple_max" aria-pressed="false">ninja simple-max</button>
-    <button class="pill" type="button" data-example="lang_showcase" aria-pressed="false">ninja lang-showcase</button>
+    <button class="pill on" type="button" data-example="simple" aria-pressed="true" title="ninja simple">{{ t.home_ex_simple }}</button>
+    <button class="pill" type="button" data-example="simple_max" aria-pressed="false" title="ninja simple-max">{{ t.home_ex_simple_max }}</button>
+    <button class="pill" type="button" data-example="lang_showcase" aria-pressed="false" title="ninja lang-showcase">{{ t.home_ex_lang_showcase }}</button>
   </div>
   <div class="code-card">
     <div class="code-bar" role="tablist">
-      <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="query">{{ t.home_tab_query }}</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="plan">{{ t.home_tab_plan }}</button>
+      <button class="tab on" type="button" role="tab" aria-selected="true" data-tab="tuples">{{ t.home_tab_tuples }}</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="query">{{ t.home_tab_query }}</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="algebra">{{ t.home_tab_algebra }}</button>
-      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="tuples">{{ t.home_tab_tuples }}</button>
-      <span class="code-caption" data-caption>test/IntegrationTest/simple/query.rql</span>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="plan">{{ t.home_tab_plan }}</button>
+      <span class="code-caption" data-caption>xretractor query.rql -m 11 -f  ·  xtrdb: list 9</span>
     </div>
-    <div class="code-panel" role="tabpanel" data-ex="simple" data-tab="query" data-caption="test/IntegrationTest/simple/query.rql">
+    <div class="code-panel" role="tabpanel" data-ex="simple" data-tab="query" data-caption="test/IntegrationTest/simple/query.rql" hidden>
       <div class="code">
         <div><span class="kw">STORAGE</span> 'temp'</div>
         <div class="gap"></div>
@@ -57,7 +57,7 @@ Wygenerowane z artefaktow retractordb (nie edytowac recznie liczb):
         <span>{{ t.home_alg_marks }}</span>
       </div>
     </div>
-    <div class="code-panel" role="tabpanel" data-ex="simple" data-tab="tuples" data-caption="xretractor query.rql -m 11 -f  ·  xtrdb: list 9" hidden>
+    <div class="code-panel" role="tabpanel" data-ex="simple" data-tab="tuples" data-caption="xretractor query.rql -m 11 -f  ·  xtrdb: list 9">
       <div class="tg-scroll">
         <div class="tg"><div class="tg-h tg-n">n</div><div class="tg-h">0</div><div class="tg-h">1</div><div class="tg-h">2</div><div class="tg-h">3</div><div class="tg-h">4</div><div class="tg-h">5</div><div class="tg-h">6</div><div class="tg-h">7</div><div class="tg-h">8</div><div class="tg-l"><b>core0</b><span>a · Δ=1/10</span></div><div class="tg-c in-a">10</div><div class="tg-c in-a">11</div><div class="tg-c in-a">12</div><div class="tg-c in-a">13</div><div class="tg-c in-a">14</div><div class="tg-c in-a">15</div><div class="tg-c in-a">16</div><div class="tg-c in-a">17</div><div class="tg-c in-a">10</div><div class="tg-l"><b>core1</b><span>b · Δ=1/5</span></div><div class="tg-c in-b" data-span="2">1</div><div class="tg-c in-b" data-span="2">2</div><div class="tg-c in-b" data-span="2">3</div><div class="tg-c in-b" data-span="2">4</div><div class="tg-c in-b">5</div><div class="tg-l"><b>str1[0]</b><span>a*10</span></div><div class="tg-c out">100</div><div class="tg-c out">110</div><div class="tg-c out">120</div><div class="tg-c out">130</div><div class="tg-c out">140</div><div class="tg-c out">150</div><div class="tg-c out">160</div><div class="tg-c out">170</div><div class="tg-c out">100</div><div class="tg-l"><b>str1[1]</b><span>b*10</span></div><div class="tg-c out">10</div><div class="tg-c out">10</div><div class="tg-c out">20</div><div class="tg-c out">20</div><div class="tg-c out">30</div><div class="tg-c out">30</div><div class="tg-c out">40</div><div class="tg-c out">40</div><div class="tg-c out">50</div><div class="tg-l"><b>str1[2]</b><span>b*a+20</span></div><div class="tg-c out">30</div><div class="tg-c out">31</div><div class="tg-c out">44</div><div class="tg-c out">46</div><div class="tg-c out">62</div><div class="tg-c out">65</div><div class="tg-c out">84</div><div class="tg-c out">88</div><div class="tg-c out">70</div></div>
       </div>
