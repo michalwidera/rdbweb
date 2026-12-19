@@ -21,30 +21,30 @@ excerpt: "Połącz dwa ciągi o dwóch różnych odstępach i zobacz, jak operat
         strumienia z odpowiadającym mu taktem wolniejszego.
       </p>
 
-      <div class="panel-card operator-demo" style="width: 100%; max-width: 720px; margin: 0; padding: 32px; border-radius: 14px; box-shadow: var(--shadow); text-align: left">
-        <form id="sumForm">
+      <div class="panel-card operator-demo" data-op-demo="sum" data-msg-invalid="Nieprawidłowy odstęp:" data-msg-positive="Odstęp musi być dodatni:" data-msg-empty="Ciąg nie może być pusty:" style="width: 100%; max-width: 720px; margin: 0; padding: 32px; border-radius: 14px; box-shadow: var(--shadow); text-align: left">
+        <form>
           <label for="sm-seq-a">Pierwszy ciąg (elementy oddzielone przecinkami)</label>
-          <input type="text" id="sm-seq-a" placeholder="np. a, b, c, d, e">
+          <input type="text" id="sm-seq-a" data-field="seq-a" value="a, b, c, d, e, f, g, h" placeholder="np. a, b, c, d, e">
 
           <label for="sm-seq-b">Drugi ciąg (elementy oddzielone przecinkami)</label>
-          <input type="text" id="sm-seq-b" placeholder="np. 1, 2, 3, 4, 5">
+          <input type="text" id="sm-seq-b" data-field="seq-b" value="1, 2, 3, 4" placeholder="np. 1, 2, 3, 4, 5">
 
           <label for="sm-rate-a">Pierwszy odstęp (&Delta;1)</label>
-          <input type="text" id="sm-rate-a" placeholder="np. 2/3 lub 0.5">
+          <input type="text" id="sm-rate-a" data-field="rate-a" value="1/10" placeholder="np. 2/3 lub 0.5">
 
           <label for="sm-rate-b">Drugi odstęp (&Delta;2)</label>
-          <input type="text" id="sm-rate-b" placeholder="np. 1/4 lub 0.25">
+          <input type="text" id="sm-rate-b" data-field="rate-b" value="1/5" placeholder="np. 1/4 lub 0.25">
 
-          <button type="button" class="btn btn-primary" onclick="rdbSum()">Połącz ciągi</button>
+          <button type="button" class="btn btn-primary" data-run>Połącz ciągi</button>
         </form>
 
-        <div id="sm-result" class="operator-result" hidden>
+        <div class="operator-result" data-out="result" hidden>
           <h3>Odstępy</h3>
-          <div id="sm-summary"></div>
+          <p data-out="summary"></p>
           <h3>Połączony ciąg</h3>
-          <div id="sm-table"></div>
+          <div class="code-card"><div class="tg-scroll" data-out="grid"></div></div>
         </div>
-        <div id="sm-error" class="operator-error"></div>
+        <div class="operator-error" data-out="error"></div>
       </div>
 
       <div class="cta-row">
@@ -114,70 +114,4 @@ excerpt: "Połącz dwa ciągi o dwóch różnych odstępach i zobacz, jak operat
 
 </main>
 
-<script>
-(function(){
-  // Arytmetyka dokładna, jak w silniku (src/include/SOperations.hpp): każdy odstęp jest
-  // skróconym ułamkiem na BigInt, więc zaokrąglenie zmiennoprzecinkowe nie wybierze złego elementu.
-  function gcd(a, b){ while (b) { var t = a % b; a = b; b = t; } return a; }
-  function reduce(n, d){ var g = gcd(n, d); return {n: n / g, d: d / g}; }
-  function parseDecimal(s){
-    var m = /^(\d*)(?:\.(\d*))?$/.exec(s);
-    if (!m || (m[1] + (m[2] || '')) === '') return null;
-    var frac = m[2] || '';
-    return {n: BigInt((m[1] || '0') + frac), d: BigInt('1' + '0'.repeat(frac.length))};
-  }
-  function parseRational(str){
-    str = str.trim();
-    var parts = str.split('/');
-    if (parts.length > 2) throw new Error('Nieprawidłowy odstęp: ' + str);
-    var num = parseDecimal(parts[0].trim());
-    var den = parts.length === 2 ? parseDecimal(parts[1].trim()) : {n: 1n, d: 1n};
-    if (!num || !den || den.n === 0n) throw new Error('Nieprawidłowy odstęp: ' + str);
-    var r = reduce(num.n * den.d, num.d * den.n);
-    if (r.n === 0n) throw new Error('Odstęp musi być dodatni: ' + str);
-    return r;
-  }
-  function fmt(r){ return r.d === 1n ? String(r.n) : r.n + '/' + r.d; }
-  function parseSequence(str, label){
-    var items = str.split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s !== ''; });
-    if (items.length === 0) throw new Error(label + ' ciąg nie może być pusty');
-    return items;
-  }
-  window.rdbSum = function(){
-    var errorEl = document.getElementById('sm-error');
-    var resultEl = document.getElementById('sm-result');
-    errorEl.textContent = '';
-    try {
-      var A = parseSequence(document.getElementById('sm-seq-a').value, 'Pierwszy');
-      var B = parseSequence(document.getElementById('sm-seq-b').value, 'Drugi');
-      var r1 = parseRational(document.getElementById('sm-rate-a').value);
-      var r2 = parseRational(document.getElementById('sm-rate-b').value);
-      var firstFaster = r1.n * r2.d <= r2.n * r1.d;
-      var rc = firstFaster ? r1 : r2;
-      var slow = firstFaster ? r2 : r1;
-      // Delta_c = min(Delta1, Delta2); wolniejszy strumień jest czytany w floor(i * Delta_c / Delta_wolny)
-      // - odwzorowanie Add w SOperations.hpp.
-      var num = rc.n * slow.d, den = rc.d * slow.n;
-
-      var combined = [];
-      for (var i = 0; ; i++) {
-        var j = Number(BigInt(i) * num / den);
-        var a = firstFaster ? i : j, b = firstFaster ? j : i;
-        if (a >= A.length || b >= B.length) break;
-        combined.push(A[a] + B[b]);
-      }
-
-      document.getElementById('sm-summary').innerHTML =
-        '<p>&Delta;1 = ' + fmt(r1) + ' &middot; &Delta;2 = ' + fmt(r2) + ' &middot; &Delta;c = ' + fmt(rc) + '</p>';
-      document.getElementById('sm-table').innerHTML =
-        '<table><tr><th>Indeks</th><th>Połączony</th></tr>' +
-        combined.map(function(item, idx){ return '<tr><td>' + idx + '</td><td><strong>' + item + '</strong></td></tr>'; }).join('') +
-        '</table>';
-      resultEl.hidden = false;
-    } catch (e) {
-      resultEl.hidden = true;
-      errorEl.textContent = e.message;
-    }
-  };
-})();
-</script>
+<script src="/assets/js/operator-demo.js" defer></script>

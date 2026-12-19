@@ -20,30 +20,30 @@ excerpt: "Combine two sequences with two different intervals and watch the inter
         merged interval &Delta;c = &Delta;1&middot;&Delta;2 / (&Delta;1+&Delta;2).
       </p>
 
-      <div class="panel-card operator-demo" style="width: 100%; max-width: 720px; margin: 0; padding: 32px; border-radius: 14px; box-shadow: var(--shadow); text-align: left">
-        <form id="interlaceForm">
+      <div class="panel-card operator-demo" data-op-demo="interlace" data-msg-invalid="Invalid interval:" data-msg-positive="Interval must be positive:" data-msg-empty="Sequence cannot be empty:" style="width: 100%; max-width: 720px; margin: 0; padding: 32px; border-radius: 14px; box-shadow: var(--shadow); text-align: left">
+        <form>
           <label for="il-seq-a">First sequence (comma-separated)</label>
-          <input type="text" id="il-seq-a" placeholder="e.g., a, b, c, d, e">
+          <input type="text" id="il-seq-a" data-field="seq-a" value="a, b, c, d, e, f" placeholder="e.g., a, b, c, d, e">
 
           <label for="il-seq-b">Second sequence (comma-separated)</label>
-          <input type="text" id="il-seq-b" placeholder="e.g., 1, 2, 3, 4, 5">
+          <input type="text" id="il-seq-b" data-field="seq-b" value="1, 2, 3" placeholder="e.g., 1, 2, 3, 4, 5">
 
           <label for="il-rate-a">First interval (&Delta;1)</label>
-          <input type="text" id="il-rate-a" placeholder="e.g., 2/3 or 0.5">
+          <input type="text" id="il-rate-a" data-field="rate-a" value="1/16" placeholder="e.g., 2/3 or 0.5">
 
           <label for="il-rate-b">Second interval (&Delta;2)</label>
-          <input type="text" id="il-rate-b" placeholder="e.g., 1/4 or 0.25">
+          <input type="text" id="il-rate-b" data-field="rate-b" value="1/8" placeholder="e.g., 1/4 or 0.25">
 
-          <button type="button" class="btn btn-primary" onclick="rdbInterlace()">Combine sequences</button>
+          <button type="button" class="btn btn-primary" data-run>Combine sequences</button>
         </form>
 
-        <div id="il-result" class="operator-result" hidden>
+        <div class="operator-result" data-out="result" hidden>
           <h3>Intervals</h3>
-          <div id="il-summary"></div>
+          <p data-out="summary"></p>
           <h3>Combined sequence</h3>
-          <div id="il-table"></div>
+          <div class="code-card"><div class="tg-scroll" data-out="grid"></div></div>
         </div>
-        <div id="il-error" class="operator-error"></div>
+        <div class="operator-error" data-out="error"></div>
       </div>
 
       <div class="cta-row">
@@ -111,74 +111,4 @@ excerpt: "Combine two sequences with two different intervals and watch the inter
 
 </main>
 
-<script>
-(function(){
-  // Exact arithmetic, as in the engine (src/include/SOperations.hpp): every interval
-  // is a reduced fraction of BigInts, so no floating-point rounding can pick a wrong element.
-  function gcd(a, b){ while (b) { var t = a % b; a = b; b = t; } return a; }
-  function reduce(n, d){ var g = gcd(n, d); return {n: n / g, d: d / g}; }
-  function parseDecimal(s){
-    var m = /^(\d*)(?:\.(\d*))?$/.exec(s);
-    if (!m || (m[1] + (m[2] || '')) === '') return null;
-    var frac = m[2] || '';
-    return {n: BigInt((m[1] || '0') + frac), d: BigInt('1' + '0'.repeat(frac.length))};
-  }
-  function parseRational(str){
-    str = str.trim();
-    var parts = str.split('/');
-    if (parts.length > 2) throw new Error('Invalid interval: ' + str);
-    var num = parseDecimal(parts[0].trim());
-    var den = parts.length === 2 ? parseDecimal(parts[1].trim()) : {n: 1n, d: 1n};
-    if (!num || !den || den.n === 0n) throw new Error('Invalid interval: ' + str);
-    var r = reduce(num.n * den.d, num.d * den.n);
-    if (r.n === 0n) throw new Error('Interval must be positive: ' + str);
-    return r;
-  }
-  function fmt(r){ return r.d === 1n ? String(r.n) : r.n + '/' + r.d; }
-  function parseSequence(str, label){
-    var items = str.split(',').map(function(s){ return s.trim(); }).filter(function(s){ return s !== ''; });
-    if (items.length === 0) throw new Error(label + ' sequence cannot be empty');
-    return items;
-  }
-  window.rdbInterlace = function(){
-    var errorEl = document.getElementById('il-error');
-    var resultEl = document.getElementById('il-result');
-    errorEl.textContent = '';
-    try {
-      var A = parseSequence(document.getElementById('il-seq-a').value, 'First');
-      var B = parseSequence(document.getElementById('il-seq-b').value, 'Second');
-      var r1 = parseRational(document.getElementById('il-rate-a').value);
-      var r2 = parseRational(document.getElementById('il-rate-b').value);
-      // Delta_c = Delta1*Delta2 / (Delta1+Delta2). z = Delta2 / (Delta1+Delta2) is the selection
-      // weight (share of B in the merge); floor(i*z) counts A elements before output i - the Hash
-      // map in SOperations.hpp.
-      var right = r2.n * r1.d, total = r1.n * r2.d + right;
-      var rc = reduce(r1.n * r2.n, total);
-      function leftCount(i){ return Number(BigInt(i) * right / total); }
-
-      var combined = [];
-      for (var i = 0; ; i++) {
-        var lc = leftCount(i);
-        if (lc === leftCount(i + 1)) {
-          if (i - lc >= B.length) break;
-          combined.push(B[i - lc]);
-        } else {
-          if (lc >= A.length) break;
-          combined.push(A[lc]);
-        }
-      }
-
-      document.getElementById('il-summary').innerHTML =
-        '<p>&Delta;1 = ' + fmt(r1) + ' &middot; &Delta;2 = ' + fmt(r2) + ' &middot; &Delta;c = ' + fmt(rc) + '</p>';
-      document.getElementById('il-table').innerHTML =
-        '<table><tr><th>Index</th><th>Combined</th></tr>' +
-        combined.map(function(item, idx){ return '<tr><td>' + idx + '</td><td><strong>' + item + '</strong></td></tr>'; }).join('') +
-        '</table>';
-      resultEl.hidden = false;
-    } catch (e) {
-      resultEl.hidden = true;
-      errorEl.textContent = e.message;
-    }
-  };
-})();
-</script>
+<script src="/assets/js/operator-demo.js" defer></script>
