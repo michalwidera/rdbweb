@@ -169,19 +169,29 @@ og_image_height: 310
       <ol class="tl-list">
         <li>
           <span class="tl-year">1926</span><span class="tl-dot"></span>
-          <p>Beatty pokazuje, że dwa ciągi &lfloor;np&rfloor;, &lfloor;nq&rfloor; dzielą &#8469; dla niewymiernych p, q.</p>
+          <p>Beatty pokazuje, że dwa ciągi &lfloor;np&rfloor;, &lfloor;nq&rfloor; dzielą &#8469; dla niewymiernych p, q.
+          <span class="tl-ref">S. Beatty, Problem 3173, <i>American Mathematical Monthly</i> 33(3):159, 1926.</span></p>
         </li>
         <li>
           <span class="tl-year">1969</span><span class="tl-dot"></span>
-          <p>Fraenkel uogólnia kryterium podziału na parametry <strong>wymierne</strong> &mdash; <a href="https://planetmath.org/fraenkelspartitiontheorem">przypadek obliczalny</a>.</p>
+          <p>Fraenkel uogólnia kryterium podziału na parametry <strong>wymierne</strong> &mdash; <a href="https://planetmath.org/fraenkelspartitiontheorem">przypadek obliczalny</a>.
+          <span class="tl-ref">A. S. Fraenkel, The bracket function and complementary sets of integers, <i>Canadian Journal of Mathematics</i> 21:6&ndash;27, 1969, <a href="https://doi.org/10.4153/CJM-1969-002-7">doi:10.4153/CJM-1969-002-7</a>.</span></p>
         </li>
         <li>
           <span class="tl-year">2003</span><span class="tl-dot"></span>
-          <p>Algebra operatorów i deklaratywny język zapytań zostają zdefiniowane w kontekście monitorowania płodu [JMIT t. 5&ndash;6].</p>
+          <p>Algebra operatorów i deklaratywny język zapytań zostają zdefiniowane w kontekście monitorowania płodu.
+          <span class="tl-ref">M. Widera, J. Jezewski, R. Winiarczyk, J. Wrobel, K. Horoba, A. Gacek, Data stream processing in fetal monitoring system: I. Algebra and query language, <i>Journal of Medical Informatics &amp; Technologies</i> 5:83&ndash;90, 2003.</span></p>
+        </li>
+        <li>
+          <span class="tl-year">2005</span><span class="tl-dot"></span>
+          <p>Podejście strumieniowe zostaje zastosowane w nadzorze noworodków i w indeksowaniu strumieni biomedycznych.
+          <span class="tl-ref">M. Widera, A. Matonia, J. Wrobel, J. Jezewski, K. Horoba, T. Kupka, <a href="https://www.academia.edu/2174252/Neonatal_surveillance_system_based_on_data_stream_technology">Neonatal surveillance system based on data stream technology</a>, <i>Journal of Medical Informatics &amp; Technologies</i> 9:93&ndash;106, 2005.</span>
+          <span class="tl-ref">M. Widera, J. Wrobel, A. Matonia, M. Jezewski, K. Horoba, T. Kupka, <a href="https://www.academia.edu/2174250/Indexing_Biomedical_Streams_In_Data_Management_System">Indexing biomedical streams in data management system</a>, <i>Journal of Medical Informatics &amp; Technologies</i> 9:107&ndash;112, 2005.</span></p>
         </li>
         <li>
           <span class="tl-year">2006</span><span class="tl-dot"></span>
-          <p>Most między systemami pokryć a wyrównywaniem strumieni zostaje ustanowiony w recenzowanej publikacji [Annales UMCS Informatica t. 4] &mdash; dziś na <a href="https://arxiv.org/abs/2607.10444">arXiv:2607.10444</a>.</p>
+          <p>Most między systemami pokryć a wyrównywaniem strumieni zostaje ustanowiony w recenzowanej publikacji &mdash; dziś na <a href="https://arxiv.org/abs/2607.10444">arXiv:2607.10444</a>.
+          <span class="tl-ref">M. Widera, Deterministic method of data sequence processing, <i>Annales UMCS Sectio AI Informatica</i> 4(1):314&ndash;331, 2006.</span></p>
         </li>
         <li>
           <span class="tl-year">2026</span><span class="tl-dot"></span>

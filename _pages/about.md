@@ -14,10 +14,10 @@ excerpt: "RetractorDB is a solo research project: open for people, built to earn
       <span class="sec-eyebrow">About the project &nbsp;·&nbsp; MIT License</span>
       <h1>One person.<br>One engine, <em>open to all</em>.</h1>
       <p class="lede">
-        RetractorDB.com is a website created by Michal Widera. RetractorDB itself
-        is a data-processing engine created by Michal Widera and published as
-        open-source software under the MIT License on GitHub. Both
-        RetractorDB.com and RetractorDB are distributed under the MIT License.
+        RetractorDB is a stream-processing engine and the research behind it
+        (its algebra, proofs and experiments), created by Michal Widera and
+        published so the ideas can be used, checked and built upon. Both the
+        engine and this website are open source under the MIT License.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2607.07730">Read the paper</a>

@@ -14,11 +14,10 @@ excerpt: "RetractorDB to jednoosobowy projekt badawczy: otwarty dla ludzi, tworz
       <span class="sec-eyebrow">O projekcie &nbsp;·&nbsp; Licencja MIT</span>
       <h1>Jedna osoba.<br>Jeden silnik, <em>otwarty dla wszystkich</em>.</h1>
       <p class="lede">
-        RetractorDB.com to strona internetowa stworzona przez Michała Widerę.
-        Sam RetractorDB to silnik przetwarzania danych stworzony przez Michała
-        Widerę i opublikowany jako oprogramowanie open source na licencji MIT na
-        GitHubie. Zarówno RetractorDB.com, jak i RetractorDB są rozpowszechniane
-        na licencji MIT.
+        RetractorDB to silnik przetwarzania strumieni wraz z badaniami, na
+        których się opiera: algebrą, dowodami i eksperymentami. Stworzył go
+        Michał Widera i opublikował, aby te idee można było stosować, sprawdzać
+        i rozwijać. Zarówno silnik, jak i ta strona są otwarte na licencji MIT.
       </p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://arxiv.org/abs/2607.07730">Przeczytaj artykuł</a>
