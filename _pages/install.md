@@ -59,7 +59,7 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
         <a class="btn btn-ghost" href="#review">Review the script first</a>
       </div>
       <span class="hero-note">
-        Release <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.15">0.1.15</a>
+        Release <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.16">0.1.16</a>
         includes portable archives for both architectures. Run <code>list</code> to see which versions are available for your CPU.
       </span>
     </div>
@@ -129,7 +129,7 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
         </div>
         <div class="code">
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- list</div>
-          <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- install --version 0.1.15 --user</div>
+          <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- install --version 0.1.16 --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- upgrade --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- status --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- uninstall --user</div>
@@ -166,7 +166,7 @@ excerpt: "Install, update or remove RetractorDB from a GitHub release on x86-64 
       <div>
         <p>
           On x86-64 (<code>amd64</code>), download the <code>.deb</code> package from
-          <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.15">release 0.1.15</a>
+          <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.16">release 0.1.16</a>
           and install it with <code>apt</code>. On ARM64, use the portable installer with <code>--system --service</code>.
           The <code>.deb</code> package installs the programs in <code>/usr/bin</code> and
           enables the service for the next boot. Manage upgrades and removal
