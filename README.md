@@ -10,7 +10,7 @@ inside WSL2 (Ubuntu):
 
    ```bash
    sudo apt update
-   sudo apt install -y ruby-full build-essential zlib1g-dev
+   sudo apt install -y ruby-full build-essential zlib1g-dev libssl-dev
    ```
 
 2. Install Bundler:
