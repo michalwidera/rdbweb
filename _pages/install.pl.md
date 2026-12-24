@@ -59,7 +59,7 @@ excerpt: "Instalacja, aktualizacja i usunięcie RetractorDB z release GitHub na 
         <a class="btn btn-ghost" href="#review">Najpierw przeczytaj skrypt</a>
       </div>
       <span class="hero-note">
-        Wydanie <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.16">0.1.16</a>
+        Wydanie <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.17">0.1.17</a>
         zawiera archiwa portable dla obu architektur. Polecenie <code>list</code> pokazuje wersje dostępne dla Twojego procesora.
       </span>
     </div>
@@ -131,7 +131,7 @@ excerpt: "Instalacja, aktualizacja i usunięcie RetractorDB z release GitHub na 
         </div>
         <div class="code">
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- list</div>
-          <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- install --version 0.1.16 --user</div>
+          <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- install --version 0.1.17 --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- upgrade --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- status --user</div>
           <div>curl -fsSL https://retractordb.com/install.sh | bash -s -- uninstall --user</div>
@@ -168,7 +168,7 @@ excerpt: "Instalacja, aktualizacja i usunięcie RetractorDB z release GitHub na 
       <div>
         <p>
           Na x86-64 (<code>amd64</code>) pobierz pakiet <code>.deb</code> z
-          <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.16">wydania 0.1.16</a>
+          <a href="https://github.com/michalwidera/retractordb/releases/tag/v0.1.17">wydania 0.1.17</a>
           i zainstaluj go przez <code>apt</code>. Na ARM64 użyj instalatora portable z opcją <code>--system --service</code>.
           Pakiet <code>.deb</code> instaluje programy w <code>/usr/bin</code>
           i włącza usługę na następny start systemu. Aktualizację i usunięcie
